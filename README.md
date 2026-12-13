@@ -1,5 +1,7 @@
 # ILP Processor Lab
 
+**Live Demo:** [https://orangeb1ue.github.io/interactive-cs-labs-showcase/](https://orangeb1ue.github.io/interactive-cs-labs-showcase/)
+
 A browser-based teaching simulator for exploring instruction-level parallelism cycle by cycle.
 
 A store can finish execution without ever writing to memory. In the default Threshold loop, follow a mispredicted branch to see why the processor discards a store before it commits. Run a compatible integer program on either the speculative out-of-order model or a five-stage in-order pipeline. Timings describe these teaching models, not measured hardware performance.
