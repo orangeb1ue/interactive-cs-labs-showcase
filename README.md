@@ -6,10 +6,13 @@ A store can finish execution without ever writing to memory. In the default Thre
 
 ## Preview
 
-<!-- ![Operand dependency at cycle 5](docs/cycle-5.png) -->
-<!-- ![Wrong-path store squashed at cycle 34](docs/cycle-34.png) -->
+![Branch #13 squashing wrong-path store #14 at cycle 34](docs/cycle-34.png)
 
-Suggested captures from the default **Threshold loop**: select the waiting add at **cycle 5** for the producer/consumer view; from a fresh run, use **Next misprediction** twice and select the squashed store at **cycle 34** for branch recovery.
+*Default **Threshold loop** at **cycle 34**: after clicking **Next misprediction** twice and selecting branch `#13` (`beq $4,$0,skip`), the mispredicted branch resolves taken and squashes wrong-path store `#14` (`sw $3,16($2)`) before it can commit.*
+
+![Operand dependency at cycle 5: #2 addi waiting for #1 mul](docs/cycle-5.png)
+
+*Default **Threshold loop** at **cycle 5**: instruction `#2` (`addi $3,$3,1`) is waiting on producer `#1` (`mul $3,$1,$7`).*
 
 ## Key Features
 
