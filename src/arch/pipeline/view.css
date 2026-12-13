@@ -1,0 +1,78 @@
+
+[data-experiment='arch-pipeline'],
+.pipe-root {
+  --pipe-ink: var(--viz-ink, var(--ink, light-dark(#1b2230, #e8eef6)));
+  --pipe-ink-dim: var(--viz-ink-dim, var(--ink-dim, light-dark(#5a6577, #9aa7b8)));
+  --pipe-panel: var(--panel, light-dark(#ffffff, #151b26));
+  --pipe-surface: var(--viz-surface-muted, var(--surface-muted, light-dark(#f4f6fa, #1c2432)));
+  --pipe-line: var(--viz-line, var(--line, light-dark(#dde3ec, #2c3648)));
+  --pipe-line-soft: var(--line-soft, color-mix(in srgb, var(--pipe-line) 60%, transparent));
+  --pipe-accent: var(--viz-accent, var(--accent, light-dark(#3652b8, #7aa2ff)));
+  --pipe-accent-soft: var(--viz-accent-soft, var(--accent-soft, light-dark(#ebf0ff, #1d2b4d)));
+  --pipe-ok: var(--viz-ok, var(--ok, light-dark(#157a43, #6ee7a8)));
+  --pipe-ok-soft: var(--viz-ok-soft, var(--ok-soft, light-dark(#e6f6ed, #193828)));
+  --pipe-warn: var(--viz-warn, var(--warn, light-dark(#a3520c, #f7cf86)));
+  --pipe-warn-soft: var(--viz-warn-soft, var(--warn-soft, light-dark(#fef2df, #45331a)));
+  --pipe-err: var(--viz-err, var(--err, light-dark(#b82433, #ff999c)));
+  --pipe-err-soft: var(--viz-err-soft, var(--err-soft, light-dark(#fde8ea, #4f2732)));
+
+  /* 五级流水段语义配色（用于时空图 SVG 与图例，避免 TSX 硬编码） */
+  --pipe-stage-if: color-mix(in srgb, var(--pipe-accent) 72%, var(--pipe-panel));
+  --pipe-stage-if-ink: light-dark(#0b254d, #f0f6ff);
+  --pipe-stage-id: color-mix(in srgb, var(--pipe-ok) 68%, var(--pipe-panel));
+  --pipe-stage-id-ink: light-dark(#063b22, #ecfdf5);
+  --pipe-stage-ex: color-mix(in srgb, var(--pipe-warn) 76%, var(--pipe-panel));
+  --pipe-stage-ex-ink: light-dark(#4a2104, #fffbeb);
+  --pipe-stage-mem: color-mix(in srgb, var(--pipe-err) 62%, var(--pipe-accent) 22%);
+  --pipe-stage-mem-ink: light-dark(#4c0d24, #fff1f2);
+  --pipe-stage-wb: color-mix(in srgb, var(--pipe-accent) 55%, var(--pipe-err) 30%);
+  --pipe-stage-wb-ink: light-dark(#2e1065, #f5f3ff);
+  --pipe-stage-stall: var(--pipe-warn-soft);
+  --pipe-stage-stall-ink: var(--pipe-warn);
+  --pipe-stage-flush: var(--pipe-err-soft);
+  --pipe-stage-flush-ink: var(--pipe-err);
+}
+
+.pipe-root {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  color: var(--pipe-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pipe-root h3,
+.pipe-root h4,
+.pipe-root p {
+  margin: 0;
+}
+
+/* ===== 原有五级流水线模拟器辅助类 ===== */
+.pipe-stage-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pipe-stage-card {
+  min-width: 150px;
+  border: 2px solid var(--pipe-line);
+  border-radius: var(--radius-sm, 7px);
+  padding: 4px 8px;
+  background: var(--pipe-panel);
+}
+
+.pipe-stage-card.is-empty {
+  opacity: 0.55;
+}
+
+.pipe-event-current {
+  border-left: 3px solid var(--pipe-accent);
+  padding-left: 6px;
+}
+
+.pipe-event-history {
+  border-left: 3px solid var(--pipe-line);
+  padding-left: 6px;
+}
+

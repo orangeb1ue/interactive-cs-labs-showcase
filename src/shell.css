@@ -1,0 +1,37 @@
+:root[data-theme] {
+  --palette-base:#384573; --primary:#adbdff; --on-primary:#000; --accent:#adbdff; --keyword:#d5b9f1;
+}
+main { padding: 8px 10px 36px; }
+.bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 9px; margin-bottom:8px; }
+.bar strong { color:var(--accent); margin-right:10px; font-size:16px; letter-spacing:.01em }
+.bar strong span { color:var(--ink); font-weight:600 }
+.bar output { font:600 13px var(--mono); min-width:68px; text-align:center; }
+.bar input { flex:1; min-width:115px; margin:0 5px; }
+.bar select { padding:3px 5px; min-height:28px; }
+.bar a { font-size:13px; padding:4px; }
+.settings { color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:10px; width:min(700px,96vw); padding:22px }
+.settings h2 { margin:0 0 16px; font-size:18px }
+.settings::backdrop { background:#040713a8; }
+.parameters { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+.parameters label { display:grid; gap:4px; color:var(--ink-dim); font-size:13px; }
+.parameters label>* { min-width:0; width:100% }
+.settings footer { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+.gantt { overflow:auto }
+.hm-grid td [data-multiple] .hm-phase { font-size:10px; }
+.hm-card h3 { margin:0 }
+.hm-controls .hm-head { min-width:0 }
+.hm-controls .hm-head h2 { line-height:1.2 }
+.hm-machine-grid { min-width:0 }
+.hm-card-slot, .hm-card { overflow-wrap:anywhere }
+.hm-tools .btn { white-space:normal; }
+.hm-editor summary { overflow-wrap:anywhere }
+.hm-inputs label { min-width:0 }
+.hm-workstation pre, .hm-workstation code { font-family:var(--mono) }
+.hm-workstation button { line-height:1.35 }
+@media(max-width:700px){ main { padding:5px } .bar strong { width:100%; } }
+
+.hm-card > header { column-gap: 6px; }
+.hm-card > header .hm-zoom { margin-left:auto; }
+.hm-grid td .hm-stage[data-multiple] { font-size:11px; }
+html[lang="en"] .hm-card > header > span { font-size:11px; }
+html[lang="en"] .hm-card > header h3 { letter-spacing:-.01em; }

@@ -1,0 +1,29 @@
+# Dependencies and generated output
+/node_modules/
+/dist/
+/coverage/
+/ILP-Lab.html
+/.work/
+/.vite/
+/.vitest/
+/playwright-report/
+/test-results/
+*.tsbuildinfo
+
+# Local configuration and diagnostics
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.pid
+
+# Editor and OS files
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

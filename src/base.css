@@ -1,0 +1,251 @@
+/* ===== 计算机系统交互实验室 全局样式 ===== */
+/* 面向长时间专注学习的精密仪器风格：柔和分层表面、统一圆角与克制阴影 */
+
+:root {
+  color-scheme: light;
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f4f6fa;
+  --surface-hover: #eceff5;
+  --surface-active: #e2e7f0;
+  --ink: #1b2230;
+  --ink-dim: #5a6577;
+  --line: #dde3ec;
+  --line-soft: #ebeff5;
+  --line-hover: #b4bfd0;
+  --code-bg: #f2f4f8;
+  --table-head: #f5f7fb;
+  --accent: #3652b8;
+  --accent-soft: #ebf0ff;
+  --accent-ring: rgba(54, 82, 184, 0.2);
+  --ok: #157a43;
+  --ok-soft: #e6f6ed;
+  --warn: #a3520c;
+  --warn-soft: #fef2df;
+  --err: #b82433;
+  --err-soft: #fde8ea;
+  --mono: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Courier New', monospace;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.045);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.055), 0 1px 2px rgba(15, 23, 42, 0.035);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-popover: 0 18px 48px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --toggle-shadow: 0 6px 20px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --sidebar-w: 256px;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+button { font-family: inherit; font-size: 13px; cursor: pointer; }
+input, select, textarea { font-family: inherit; font-size: 13px; color: var(--ink); }
+button, a, input, select, textarea, summary { -webkit-tap-highlight-color: transparent; }
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--ink-dim); }
+.small { font-size: 12px; }
+.mono { font-family: var(--mono); }
+code {
+  font-family: var(--mono);
+  background: var(--code-bg);
+  color: var(--keyword, var(--ink));
+  padding: 1.5px 5px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+}
+/* ===== 统一控件 ===== */
+.ui-icon { width: 16px; height: 16px; flex: 0 0 16px; vertical-align: middle; }
+.btn {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-weight: 550;
+  line-height: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), box-shadow 140ms var(--ease), transform 80ms var(--ease);
+}
+.btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--ink);
+  border-color: var(--line-hover);
+}
+.btn:active:not(:disabled) {
+  background: var(--surface-active);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+  transform: translateY(0.5px);
+}
+.btn.primary {
+  background: var(--primary, var(--accent));
+  border-color: var(--primary, var(--accent));
+  color: var(--on-primary, #ffffff);
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--primary, var(--accent)) 35%, transparent);
+}
+.btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary, var(--accent)) 88%, var(--ink));
+  border-color: color-mix(in srgb, var(--primary, var(--accent)) 88%, var(--ink));
+  color: var(--on-primary, #ffffff);
+}
+.btn.small {
+  min-height: 29px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.btn:disabled { opacity: 0.44; cursor: not-allowed; box-shadow: none; }
+.icon-button { width: 32px; padding: 5px; }
+
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
+select,
+textarea {
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background-color: var(--panel);
+  padding: 5px 10px;
+  line-height: 20px;
+  transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease), background-color 140ms var(--ease);
+}
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):hover,
+select:hover,
+textarea:hover {
+  border-color: var(--line-hover);
+}
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  outline: none;
+}
+input[type='checkbox'], input[type='radio'] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+input[type='range'] {
+  min-height: 28px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+table.data { border-collapse: collapse; font-size: 12.5px; width: 100%; }
+table.data th, table.data td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+table.data th { background: var(--table-head); font-weight: 650; }
+table.data td.left, table.data th.left { text-align: left; }
+/* ===== 深色主题 ===== */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --panel: #151a22;
+  --surface-elevated: #1a212c;
+  --surface-muted: #1b222e;
+  --surface-hover: #242d3d;
+  --surface-active: #2d384b;
+  --ink: #e8eef6;
+  --ink-dim: #9aa7b8;
+  --line: #2e3848;
+  --line-soft: #232b38;
+  --line-hover: #53637a;
+  --code-bg: #11161f;
+  --table-head: #19202b;
+  --accent: #8ab4ff;
+  --accent-soft: #1a2c47;
+  --accent-ring: rgba(138, 180, 255, 0.24);
+  --ok: #6ee7a8;
+  --ok-soft: #132e22;
+  --warn: #f5c96b;
+  --warn-soft: #332714;
+  --err: #ff999c;
+  --err-soft: #3a1f24;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --shadow-popover: 0 20px 56px rgba(0, 0, 0, 0.58);
+  --toggle-shadow: 0 6px 22px rgba(0, 0, 0, 0.48);
+  /* 实验图深色适配 */
+  --viz-panel: var(--panel);
+  --viz-ink: var(--ink);
+  --viz-ink-dim: var(--ink-dim);
+  --viz-line: var(--line);
+  --viz-surface-muted: var(--surface-muted);
+  --viz-accent: var(--accent);
+  --viz-accent-soft: var(--accent-soft);
+  --viz-ok: var(--ok);
+  --viz-ok-soft: var(--ok-soft);
+  --viz-warn: var(--warn);
+  --viz-warn-soft: var(--warn-soft);
+  --viz-err: var(--err);
+  --viz-err-soft: var(--err-soft);
+  --viz-teal-ink: #5ee0d0;
+  --viz-violet-ink: #c4a7ff;
+  --viz-violet-soft: #2c2445;
+}
+:root[data-theme='dark'] .notice,
+:root[data-theme='dark'] .file-feedback { border-color: var(--line); }
+/* A palette's base tints the shell. Controls and keyword ink can be changed independently. */
+:root[data-theme] {
+  --bg: color-mix(in srgb, var(--palette-base) 5.5%, light-dark(#f8f9fc, #0d1016));
+  --panel: light-dark(#ffffff, color-mix(in srgb, var(--palette-base) 16%, #13161e));
+  --surface-elevated: light-dark(#ffffff, color-mix(in srgb, var(--palette-base) 22%, #171b24));
+  --surface-muted: light-dark(
+    color-mix(in srgb, var(--palette-base) 4.5%, #f7f8fb),
+    color-mix(in srgb, var(--palette-base) 25%, #161a23)
+  );
+  --surface-hover: light-dark(
+    color-mix(in srgb, var(--palette-base) 8.5%, #f3f5f9),
+    color-mix(in srgb, var(--palette-base) 32%, #1d222e)
+  );
+  --surface-active: light-dark(
+    color-mix(in srgb, var(--palette-base) 13%, #edf0f6),
+    color-mix(in srgb, var(--palette-base) 40%, #232938)
+  );
+  --line: light-dark(
+    color-mix(in srgb, var(--palette-base) 18%, #e4e8ef),
+    color-mix(in srgb, var(--palette-base) 42%, #2b3242)
+  );
+  --line-soft: color-mix(in srgb, var(--line) 56%, var(--panel));
+  --line-hover: light-dark(
+    color-mix(in srgb, var(--palette-base) 34%, #b8c2d1),
+    color-mix(in srgb, var(--palette-base) 62%, #4c5870)
+  );
+  --code-bg: light-dark(
+    color-mix(in srgb, var(--palette-base) 6%, #f4f6fa),
+    color-mix(in srgb, var(--palette-base) 26%, #11151d)
+  );
+  --table-head: var(--surface-muted);
+  --accent-soft: light-dark(
+    color-mix(in srgb, var(--accent) 9.5%, var(--panel)),
+    color-mix(in srgb, var(--accent) 16%, var(--panel))
+  );
+  --accent-ring: color-mix(in srgb, var(--accent) 22%, transparent);
+  --viz-accent: var(--accent);
+  --viz-accent-soft: var(--accent-soft);
+}
